@@ -1,6 +1,7 @@
 package dev.freitas.delve.game.dungeon;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 import java.io.InputStream;
 import java.util.List;
 import org.slf4j.Logger;
@@ -25,7 +26,11 @@ public final class SetPieceLoader {
             if (in == null) {
                 cache = List.of();
             } else {
-                cache = List.of(new ObjectMapper().readValue(in, SetPiece[].class));
+                cache = List.of(JsonMapper.builder()
+                        .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+                        .disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
+                        .build()
+                        .readValue(in, SetPiece[].class));
             }
         } catch (Exception e) {
             log.warn("Could not load set-pieces; proceeding with none", e);

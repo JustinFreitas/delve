@@ -30,8 +30,11 @@ import org.springframework.web.context.WebApplicationContext;
  * REST API through Spring Security with a faked Discord OAuth principal whose name is the user id.
  */
 @SpringBootTest
-@TestPropertySource(properties = {
-    "config.token=test-token",
+@TestPropertySource(
+    locations = "classpath:delve.properties",
+    properties = {
+        "spring.main.web-application-type=servlet",
+        "config.token=test-token",
     "config.web.enabled=true",
     "config.web.admin-user-ids=999000111",
     "spring.datasource.url=jdbc:h2:mem:delve-web-test;DATABASE_TO_UPPER=false;DB_CLOSE_DELAY=-1",

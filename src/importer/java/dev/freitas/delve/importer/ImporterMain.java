@@ -1,7 +1,8 @@
 package dev.freitas.delve.importer;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import dev.freitas.delve.game.dungeon.ModuleSchema;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -80,7 +81,10 @@ public final class ImporterMain {
         }
 
         // Validate + pretty-print so the output is reviewable, and fail loudly on a malformed extraction.
-        ObjectMapper mapper = new ObjectMapper().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+        ObjectMapper mapper = JsonMapper.builder()
+                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+                .disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
+                .build();
         ModuleSchema.Module module = mapper.readValue(json, ModuleSchema.Module.class);
         String pretty = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(module);
 

@@ -2,7 +2,8 @@ package dev.freitas.delve.game;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import dev.freitas.delve.game.engine.AbilityScores;
 import dev.freitas.delve.game.engine.Armor;
 import dev.freitas.delve.game.engine.CharacterClass;
@@ -214,7 +215,7 @@ class CharacterCreationTest {
 
     @Test
     void saveGameRoundTripsThroughJackson() throws Exception {
-        ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper mapper = JsonMapper.builder().build();
         AbilityScores scores = new AbilityScores(15, 9, 9, 13, 12, 9);
         Character fighter = factory.create("Conan", CharacterClass.FIGHTER, scores);
         SaveGame save = new SaveGame();

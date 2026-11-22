@@ -47,7 +47,9 @@ module.exports = {
       ? "C:/Program Files/Zulu/zulu-25/bin/java.exe"
       : path.join(process.env.USERPROFILE || 'C:\\Users\\justi', '.jdks', 'azul-25.0.2', 'bin', 'java.exe').replace(/\\/g, '/'),
     // --enable-native-access=ALL-UNNAMED silences the Java 25 restricted-method warning (matches bootRun).
-    interpreter_args: "--enable-native-access=ALL-UNNAMED -XX:+UseSerialGC -Xms32m -Xmx192m -XX:MaxMetaspaceSize=128m -jar",
+    // -XX:+UseCompactObjectHeaders (JEP 519, JDK 25) halves object header size (128 -> 64 bits) to trim
+    // heap overhead inside the tight 192 MB SerialGC budget.
+    interpreter_args: "--enable-native-access=ALL-UNNAMED -XX:+UseCompactObjectHeaders -XX:+UseSerialGC -Xms32m -Xmx192m -XX:MaxMetaspaceSize=128m -jar",
     cwd: __dirname,            // H2 ./database + delve.env resolve relative to the repo root
     autorestart: true,        // PM2 owns the JVM PID, so crash-restart works
     watch: false,

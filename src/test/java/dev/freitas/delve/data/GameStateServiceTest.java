@@ -3,7 +3,8 @@ package dev.freitas.delve.data;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import java.util.concurrent.locks.ReentrantLock;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -17,7 +18,7 @@ class GameStateServiceTest {
     @BeforeEach
     void setUp() {
         playerSaveService = mock(PlayerSaveService.class);
-        objectMapper = new ObjectMapper();
+        objectMapper = JsonMapper.builder().build();
         gameStateService = new GameStateService(playerSaveService, objectMapper);
     }
 

@@ -2,7 +2,8 @@ package dev.freitas.delve.game;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import dev.freitas.delve.game.engine.CharacterClass;
 import dev.freitas.delve.game.engine.Dice;
 import dev.freitas.delve.game.model.Character;
@@ -38,7 +39,7 @@ class ExportTest {
     @Test
     void exportSerializesToValidJson() throws Exception {
         Character mu = pregen.create("Gandalf", CharacterClass.MAGIC_USER, 5);
-        ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper mapper = JsonMapper.builder().build();
 
         String json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(PregenExport.of(mu));
         assertThat(json).contains("\"class\" : \"Magic-User\"").contains("\"level\" : 5");

@@ -1,7 +1,9 @@
 package dev.freitas.delve.game.dungeon;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import dev.freitas.delve.game.Bestiary;
 import dev.freitas.delve.game.dungeon.ModuleSchema.Module;
 import dev.freitas.delve.game.dungeon.ModuleSchema.ModuleExit;
@@ -45,8 +47,10 @@ public final class ModuleLoader {
     private static final DamageRoll DEFAULT_TRAP_DAMAGE = new DamageRoll(1, 6);
     private static final String FALLBACK_MONSTER = "Orc";
 
-    private static final ObjectMapper MAPPER =
-            new ObjectMapper().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+    private static final ObjectMapper MAPPER = JsonMapper.builder()
+            .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+            .disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
+            .build();
 
     /** The mapped dungeon plus any warnings worth surfacing to the DM (e.g. unmatched monsters). */
     public record LoadedModule(Dungeon dungeon, String title, List<String> warnings) {}
@@ -98,7 +102,7 @@ public final class ModuleLoader {
                     return MAPPER.readValue(in, Module.class);
                 }
             }
-        } catch (IOException e) {
+        } catch (IOException | JacksonException e) {
             log.warn("Failed to read module {}", safe, e);
         }
         return null;
