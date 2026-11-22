@@ -85,9 +85,9 @@ dependencies {
 
     // Offline importer only (kept off the bot classpath):
     // https://github.com/anthropics/anthropic-sdk-java — PDF -> module.json conversion via Claude.
-    importerImplementation("com.anthropic:anthropic-java:2.52.0")
+    importerImplementation("com.anthropic:anthropic-java:3.12.0")
     // https://github.com/googleapis/google-genai-java — PDF -> module.json conversion via Gemini.
-    importerImplementation("com.google.genai:google-genai:1.64.0")
+    importerImplementation("com.google.genai:google-genai:2.6.0")
     // https://mvnrepository.com/artifact/org.apache.pdfbox/pdfbox — page count / size guard for big PDFs.
     importerImplementation("org.apache.pdfbox:pdfbox:3.0.8")
 }

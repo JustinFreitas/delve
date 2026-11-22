@@ -75,7 +75,7 @@ final class ModuleConverter {
                 .source(Base64PdfSource.builder().data(base64).build())
                 .build();
         MessageCreateParams params = baseBuilderClaude(model, maxTokens)
-                .addUserMessageOfBlockParams(List.of(
+                .addUserMessageOfContentBlockParams(List.of(
                         ContentBlockParam.ofDocument(doc),
                         ContentBlockParam.ofText(TextBlockParam.builder().text(PROMPT).build())))
                 .build();
