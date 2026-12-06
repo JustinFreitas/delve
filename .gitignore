@@ -10,6 +10,7 @@ delve.jar
 database.mv.db
 database.trace.db
 *.mv.db
+*.mv.db.bak-*
 *.trace.db
 
 # IDE
