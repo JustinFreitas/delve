@@ -9,7 +9,7 @@ plugins {
     // https://plugins.gradle.org/plugin/io.spring.dependency-management
     id("io.spring.dependency-management") version "1.1.7"
     // https://plugins.gradle.org/plugin/org.flywaydb.flyway
-    id("org.flywaydb.flyway") version "13.13.0"
+    id("org.flywaydb.flyway") version "13.14.0"
     // https://plugins.gradle.org/plugin/io.github.ben-manes.versions
     id("io.github.ben-manes.versions") version "0.67.0"
 }
@@ -66,7 +66,7 @@ dependencies {
     // https://mvnrepository.com/artifact/com.h2database/h2
     runtimeOnly("com.h2database:h2:2.5.252")
     // https://mvnrepository.com/artifact/org.flywaydb/flyway-core
-    implementation("org.flywaydb:flyway-core:13.13.0")
+    implementation("org.flywaydb:flyway-core:13.14.0")
     // Spring Boot 4 split autoconfigurations into per-feature modules; Flyway's lives here. Without
     // it, migrations silently never run and the schema is never created.
     implementation("org.springframework.boot:spring-boot-flyway:$springBootVersion")
@@ -85,9 +85,9 @@ dependencies {
 
     // Offline importer only (kept off the bot classpath):
     // https://github.com/anthropics/anthropic-sdk-java — PDF -> module.json conversion via Claude.
-    importerImplementation("com.anthropic:anthropic-java:3.12.0")
+    importerImplementation("com.anthropic:anthropic-java:3.21.0")
     // https://github.com/googleapis/google-genai-java — PDF -> module.json conversion via Gemini.
-    importerImplementation("com.google.genai:google-genai:2.6.0")
+    importerImplementation("com.google.genai:google-genai:2.9.0")
     // https://mvnrepository.com/artifact/org.apache.pdfbox/pdfbox — page count / size guard for big PDFs.
     importerImplementation("org.apache.pdfbox:pdfbox:3.0.8")
 }
